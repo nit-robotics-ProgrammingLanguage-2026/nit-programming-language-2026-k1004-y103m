@@ -5,8 +5,7 @@ int main(void)
     int matrix[3][3];
     int *head_ptr = &matrix[0][0];
     int input_index;
- 
-    /* 入力された9個の整数を行優先のメモリ配置で順次読み込む */
+  /* 入力された9個の整数を行優先のメモリ配置で順次読み込む */
     for (input_index = 0; input_index < 9; input_index++)
     {
         scanf("%d", head_ptr + input_index);
