@@ -1,22 +1,33 @@
 #include <stdio.h>
-
+ 
 int main(void)
 {
-    int x[3][3];
-    int *p = &x[0][0];
-    int a, b;
-    for (a = 0; a < 9; a++)
+    int matrix[3][3];
+    int *head_ptr = &matrix[0][0];
+    int input_index;
+ 
+    /* 入力された9個の整数を行優先のメモリ配置で順次読み込む */
+    for (input_index = 0; input_index < 9; input_index++)
     {
-        scanf("%d", p + a);
+        scanf("%d", head_ptr + input_index);
     }
-    for (a = 0; a < 3; a++)
+ 
+    int output_row;
+    int output_col;
+ 
+    /* ポインタのオフセット計算で列方向から順に参照し、転置行列として3x3出力する */
+    for (output_row = 0; output_row < 3; output_row++)
     {
-        for (b = 0; b < 3; b++)
+        for (output_col = 0; output_col < 3; output_col++)
         {
-            printf("%d", *(p + b * 3 + a));
-            if (b < 2) printf(" ");
+            printf("%d", *(head_ptr + output_col * 3 + output_row));
+            if (output_col < 2)
+            {
+                printf(" ");
+            }
         }
         printf("\n");
     }
+ 
     return 0;
 }
